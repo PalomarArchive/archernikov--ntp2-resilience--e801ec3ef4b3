@@ -1,0 +1,22 @@
+NTP₂ and resilience
+Lean formalization of Theorem 7.2 of Simplicity and cuts in indiscernible sequences
+
+NTP2Resilience/Compact.lean adapts the ultrapower construction from
+Kueker/Saturated.lean in Finite multiplicity and Kueker's conjecture,
+by Artem Chernikov, Yatir Halevi and Itay Kaplan, licensed under
+Apache-2.0 at Git commit e1d64e31eac2c70369960820e66b65bdeda238cb.
+
+The finite partition, replacement and Ramsey arguments in Partitions,
+Schedule, Prefix, Ramsey, Rows, Square, Extract and Column adapt the
+earlier Lean 4.12 development ResilienceAudit.lean accompanying the
+research note NTP₂ and resilience. This project proves the realization,
+homogeneity and definability properties used there.
+
+NTP2Resilience/Moves.lean adapts the even and odd limits of partial
+elementary maps in CFForth and CFRich, also collected in Circle.lean,
+from the project A simple theory without elimination of hyperimaginaries.
+The digests in formalization.yaml identify both earlier source files.
+
+The adapted files use this project's namespaces and interfaces. No
+earlier Lean project is a build dependency. See LICENSE for the terms
+of the Apache License, Version 2.0.

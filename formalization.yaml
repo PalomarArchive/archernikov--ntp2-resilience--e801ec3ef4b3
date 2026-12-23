@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "NTP₂ and resilience"
+  description: >-
+    A first-order theory is NTP₂ if and only if it is resilient. For two
+    indiscernible sequences with the same entry at index zero,
+    resilience transfers consistency of a formula along the first sequence
+    to consistency along the second, provided the second is indiscernible
+    over the remaining entries of the first.
+  authors: ["Artem Chernikov"]
+  responsible_maintainers: ["Artem Chernikov"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03B35"]
+
+sources:
+  - title: "Simplicity and cuts in indiscernible sequences"
+    type: paper
+    relationship: formalizes
+    id: "sha256:e2705dfca5aa6e798046abe6aac6c3fb366a2b6430b61b2dee08d2e6d0abf34a"
+    location: "Definition 7.1 and Theorem 7.2, draft of December 18, 2026"
+    note: >-
+      The digest identifies the LaTeX source of the unbylined draft.
+  - title: "An independence theorem for NTP₂ theories"
+    authors: ["Itaï Ben Yaacov", "Artem Chernikov"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1017/jsl.2013.22"
+    location: "Definition 4.8, Remark 4.9(i), Proposition 4.11 and Question 4.14(i)"
+  - title: "Some remarks on dp-minimal groups"
+    authors: ["Itay Kaplan", "Elad Levi", "Pierre Simon"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1007/978-3-319-51718-6_20"
+    location: "Lemma 2.24"
+
+related_formalizations:
+  - id: "git:e1d64e31eac2c70369960820e66b65bdeda238cb"
+    relationship: adapts
+    note: >-
+      Finite multiplicity and Kueker's conjecture, by Artem Chernikov,
+      Yatir Halevi and Itay Kaplan. The ultrapower argument in Compact
+      adapts Kueker/Saturated.lean from this Apache-2.0 development.
+  - id: "sha256:cef51c33ac9a5b221e8c586ba070c5fbd656649840a3b7dfa0292e97b1a4f2c8"
+    relationship: adapts
+    note: >-
+      ResilienceAudit.lean is the earlier Lean 4.12 proof relative to
+      realization, homogeneity and closure assumptions. The present
+      development adapts the combinatorics and proves the required
+      model-theoretic facts for Mathlib formulas.
+  - id: "sha256:01776b20560ee0819da1bc72007075932635197ec4697f274e1460a84371d410"
+    relationship: adapts
+    note: >-
+      Circle.lean, A simple theory without elimination of hyperimaginaries.
+      Moves adapts the back-and-forth argument using even and odd stages.
+
+status:
+  scope: >-
+    Both implications of Theorem 7.2 are proved for first-order formulas.
+    The proof constructs the required elementary extensions and
+    automorphisms, proves the two-order extraction and replacement lemmas,
+    and converts finite grids into a TP₂ array.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      framework: "Codex"
+      tool_setup: "Lean 4, Mathlib, Lake, Comparator and shell tools"
+      prompting_notes: >-
+        Formalize the equivalence of resilience and NTP₂ using
+        Mathlib's first-order formulas. Reuse the combinatorial proof
+        and prove its model-theoretic hypotheses.
+  notes: >-
+    The manuscript was developed with ChatGPT assistance. Codex wrote
+    the Lean proofs, adapted the credited code, prepared the repository
+    and ran the local checks. The status fields refer to the solution.
+    The challenge uses one deliberate proof hole per comparison target.
+
+fidelity:
+  divergences: >-
+    The formalization uses Mathlib's single-sorted first-order syntax.
+    Symbols, model domains and tuple domains lie in Type 0. The language
+    may be uncountable. No completeness hypothesis on the theory is needed.
+    Resilience uses integer and natural number indices as in Definition
+    7.1. Consistency is tested on finite lists. The construction uses
+    finite Ramsey extraction and elementary chains in place of an
+    ambient monster model.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Codex compared the statements with the draft and performed local
+    proof and metadata checks. Human and registry review are pending.
+
+alignment:
+  namespace: NTP2Resilience
+  statements:
+    - source: "Theorem 7.2"
+      lean: "NTP2Resilience.ntp2_iff_resilient"
+      module: "Solution"
+      status: proved
+      note: "Absence of TP₂ is equivalent to resilience as in Definition 7.1."
